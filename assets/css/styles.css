@@ -213,6 +213,8 @@ a { color: inherit; text-decoration: none; }
   gap: clamp(2rem, 5vw, 3.5rem);
   align-items: center;
 }
+/* Let the long code lines scroll inside their box, not widen the page. */
+.hero__grid > * { min-width: 0; }
 .hero__name {
   font-size: clamp(3rem, 7.2vw, 5.5rem);
   letter-spacing: -.045em;
@@ -330,6 +332,7 @@ a { color: inherit; text-decoration: none; }
 }
 .cell:hover { border-color: rgba(255,255,255,.18); transform: translateY(-2px); }
 .cell--wide { grid-column: span 2; }
+.cell--full { grid-column: 1 / -1; }
 .cell h3 { font-size: 1.1875rem; margin-bottom: .8rem; letter-spacing: -.02em; }
 .cell p { font-size: .9375rem; color: var(--muted); }
 
@@ -389,6 +392,9 @@ a { color: inherit; text-decoration: none; }
 .proj:hover { border-color: rgba(255,255,255,.18); transform: translateY(-2px); }
 .proj h3 { font-size: 1.1875rem; margin-bottom: .75rem; }
 .proj p { font-size: .9375rem; color: var(--muted); }
+.proj__links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.1rem; }
+.proj__links a { color: var(--steel); text-decoration: underline; text-underline-offset: .25em; text-decoration-color: rgba(147,180,210,.4); }
+.proj__links a:hover { color: var(--bone); text-decoration-color: currentColor; }
 
 /* ---------- 13. Stack ---------- */
 .stack { display: flex; flex-direction: column; }
@@ -501,6 +507,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 26rem) {
+  .nav-id__r { display: none; }
+  .eyebrow { letter-spacing: .08em; }
   .stats { grid-template-columns: 1fr; }
   .cert { flex-direction: column; gap: .2rem; }
 }
