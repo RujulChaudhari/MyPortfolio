@@ -86,7 +86,7 @@
           <span class="rule__file">detections/credential-stuffing.kql</span>
           <span class="sev sev--high">HIGH</span>
         </figcaption>
-        <pre class="rule__code"><code><span class="c">// Failed sign-in burst followed by success — credential stuffing</span>
+        <pre class="rule__code"><code><span class="c">// Many failed sign-ins, then a success</span>
 <span class="t">SigninLogs</span>
 <span class="o">|</span> <span class="k">where</span> TimeGenerated <span class="o">&gt;</span> <span class="f">ago</span>(1h)
 <span class="o">|</span> <span class="k">summarize</span>
